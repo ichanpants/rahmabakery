@@ -17,7 +17,7 @@ const PRODUCTS = [
   // ---------- ROTI ----------
   { id: "roti-sobek-keju", category: "roti", name: "Roti Sobek Keju", desc: "Roti sobek lembut dengan taburan keju melimpah.", weight: "1 pack", unit: "pack", price: 15000, status: "ready", image: "public/images/produk/roti-sobek-keju.jpg", best: true },
   { id: "roti-pilin-coklat", category: "roti", name: "Roti Pilin Cokelat Keju", desc: "Roti pilin isi cokelat dengan sentuhan keju.", weight: "1 pcs", unit: "pcs", price: 4000, status: "ready", image: "public/images/produk/roti-pilin-coklat.jpg" },
-  { id: "roti-keju-wijen", category: "roti", name: "Roti Keju Wijen", desc: "Roti bertabur wijen, isi parutan keju.", weight: "1 pcs", unit: "pcs", price: 5000, status: "ready", image: "public/images/produk/roti-keju-wijen.jpg" },
+  { id: "roti-keju-wijen", category: "roti", name: "Roti Keju Crumble", desc: "Roti lembut dengan taburan crumble keju.", weight: "1 pcs", unit: "pcs", price: 5000, status: "ready", image: "public/images/produk/roti-keju-wijen.jpg" },
   { id: "roti-manis", category: "roti", name: "Roti Manis Lembut", desc: "Roti manis klasik, empuk dan wangi.", weight: "1 pcs", unit: "pcs", price: 2500, status: "ready", image: "public/images/produk/roti-manis.jpg" },
   { id: "roti-keju", category: "roti", name: "Roti Keju", desc: "Roti lembut dengan topping keju parut.", weight: "1 pcs", unit: "pcs", price: 3000, status: "ready", image: "public/images/produk/roti-keju.jpg" },
   { id: "donat-glaze", category: "roti", name: "Donat Glaze Aneka Topping", desc: "Donat empuk dengan glaze warna-warni dan topping keju.", weight: "Isi 6", unit: "box", price: 30000, status: "ready", image: "public/images/produk/donat-glaze.jpg" },

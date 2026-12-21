@@ -14,7 +14,7 @@
   const thumb = (p) => (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ph"></div>`);
   const card = (p) => `
     <article class="card">
-      <div class="card-img">${thumb(p)}
+      <div class="card-img"${p.image ? ` data-zoom="${esc(p.id)}" role="button" tabindex="0" aria-label="Lihat foto ${esc(p.name)}"` : ""}>${thumb(p)}
         <span class="badge ${p.status}">${STATUS_LABEL[p.status]}</span>
         ${p.best ? '<span class="badge best">Best Seller</span>' : ""}
       </div>
@@ -169,6 +169,23 @@
       } catch (_) {}
     }
   });
+
+  // lightbox: klik foto produk untuk melihat utuh (tidak terpotong)
+  const lb = document.createElement("div");
+  lb.className = "lightbox"; lb.hidden = true;
+  lb.innerHTML = '<button class="lb-x" aria-label="Tutup">&times;</button><img alt=""><p></p>';
+  document.body.appendChild(lb);
+  const lbClose = () => { lb.hidden = true; document.body.classList.remove("lb-open"); };
+  const lbOpen = (id) => {
+    const p = prod(id); if (!p || !p.image) return;
+    lb.querySelector("img").src = p.image; lb.querySelector("img").alt = p.name;
+    lb.querySelector("p").textContent = p.name + " · " + rp(p.price) + "/" + p.unit;
+    lb.hidden = false; document.body.classList.add("lb-open");
+  };
+  lb.addEventListener("click", lbClose);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lbClose(); });
+  $("#catalog").addEventListener("click", (e) => { const z = e.target.closest("[data-zoom]"); if (z) lbOpen(z.dataset.zoom); });
+  $("#catalog").addEventListener("keydown", (e) => { const z = e.target.closest("[data-zoom]"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); lbOpen(z.dataset.zoom); } });
 
   // static bits
   const wa = `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent("Halo Rahma Bakery, saya mau tanya ya.")}`;
