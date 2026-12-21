@@ -2,7 +2,7 @@
  * Rahma Bakery — pencatatan pesanan website + notifikasi email + pengingat otomatis.
  * Dipasang di script.google.com (Web App). Jalankan setup() satu kali setelah menempel kode ini.
  */
-const NOTIFY_EMAIL = 'rahmabakeryamanah@gmail.com';
+const NOTIFY_EMAIL = 'ISI_EMAIL_PENERIMA@gmail.com'; // diisi di editor Apps Script (jangan commit email pribadi ke repo publik)
 const SHEET_NAME = 'Pesanan';
 const TZ = 'Asia/Jakarta';
 const WA_ADMIN = '6282334636239';
