@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahma Bakery — Kue & Cookies Rumahan Tanggul · Semboro Jember</title>
+<meta name="description" content="Rahma Bakery: kue, cookies, dan hampers rumahan di Tanggul & Semboro, Jember. Pesan mudah lewat WhatsApp.">
+<meta name="theme-color" content="#F2801D">
+<link rel="icon" href="public/images/favicon.png">
+<meta property="og:title" content="Rahma Bakery — Kue & Cookies Rumahan">
+<meta property="og:description" content="Renyah di luar, lumer cokelatnya. Pesan lewat WhatsApp.">
+<meta property="og:image" content="public/images/logo-rahma-bakery.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><img src="public/images/logo-rahma-bakery.png" alt="Logo Rahma Bakery" class="logo"><span>Rahma Bakery</span></a>
+    <nav class="links">
+      <a href="#menu">Menu</a><a href="#cara-pesan">Cara Pesan</a><a href="#testimoni">Testimoni</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Buka keranjang">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <span class="pill">Homemade · Tanggul – Semboro</span>
+        <h1>Kue &amp; Cookies Rumahan, Renyah di Luar, Lumer Cokelatnya.</h1>
+        <p>Dibuat dengan bahan pilihan dan sepenuh hati, Kak. Cocok buat camilan keluarga, oleh-oleh, sampai hampers.</p>
+        <div class="cta">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="https://wa.me/6282334636239?text=Halo%20Rahma%20Bakery%2C%20saya%20mau%20tanya%20menu%20ya." target="_blank" rel="noopener" class="btn btn-ghost">Pesan via WA</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <div class="cookie-art" aria-hidden="true"><div class="cookie c1"></div><div class="cookie c2"></div><div class="cookie c3"></div></div>
+        <!-- Ganti dengan <img src="public/images/hero.jpg"> bila foto produk sudah ada -->
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="wrap">
+      <h2>Menu Kami</h2>
+      <p class="sub">Pilih favoritmu, tambah ke keranjang, lalu kirim pesanan lewat WhatsApp.</p>
+      <div class="filters" id="catFilters">
+        <button class="chip active" data-c="all">Semua</button>
+        <button class="chip" data-c="roti">🍞 Roti</button>
+        <button class="chip" data-c="kue">🍰 Kue</button>
+        <button class="chip" data-c="hampers">🎁 Hampers</button>
+      </div>
+      <div class="filters small" id="statFilters">
+        <button class="chip active" data-s="all">Semua Status</button>
+        <button class="chip" data-s="ready">Ready Stock</button>
+        <button class="chip" data-s="po">Pre-Order</button>
+      </div>
+      <div id="catalog"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Kenapa Rahma Bakery?</h2>
+      <div class="feats">
+        <div class="feat"><b>🍪 Dibuat Segar</b><span>Dipanggang sesuai pesanan, bukan stok lama.</span></div>
+        <div class="feat"><b>🏡 Rumahan, Higienis</b><span>Diolah sendiri dengan bahan pilihan.</span></div>
+        <div class="feat"><b>🎁 Bisa Hampers</b><span>Request kartu ucapan untuk momen spesial.</span></div>
+        <div class="feat"><b>💬 Pesan Gampang</b><span>Langsung ngobrol dengan admin lewat WhatsApp.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-pesan" class="section">
+    <div class="wrap">
+      <h2>Cara Pesan</h2>
+      <ol class="steps">
+        <li><span>1</span><div><b>Pilih menu</b><p>Tambah produk favorit ke keranjang.</p></div></li>
+        <li><span>2</span><div><b>Isi data singkat</b><p>Nama, nomor WA, dan metode ambil/kirim.</p></div></li>
+        <li><span>3</span><div><b>Kirim via WhatsApp</b><p>Admin konfirmasi ongkir, slot, dan pembayaran.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="testimoni" class="section alt">
+    <div class="wrap">
+      <h2>Kata Mereka</h2>
+      <p class="sub">Testimoni pelanggan akan tampil di sini. Kirim foto/chat testimoni ke admin, ya Kak.</p>
+      <!-- TODO: isi testimoni asli dari pelanggan -->
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div><img src="public/images/logo-rahma-bakery.png" alt="" class="logo sm"> <b>Rahma Bakery</b>
+      <p id="footArea"></p><p id="footHours"></p></div>
+    <div><b>Pengiriman</b><p>Ambil sendiri · Ojek online lokal · Ekspedisi luar kota (J&amp;T, JNE, Pos Indonesia, TIKI, Kalog, Herona)</p></div>
+    <div><b>Kontak</b><p><a id="footWa" href="#" target="_blank" rel="noopener"></a></p></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Rahma Bakery · rahmabakery.my.id</div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.500l1.700-5.400A8.400 8.400 0 1 1 21 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.800-2-1-1 .8c-1-.4-1.800-1.200-2.200-2.200l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+  <div class="drawer-head"><h3>Keranjang Kak</h3><button class="x" id="closeCart" aria-label="Tutup">✕</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <form id="checkout" novalidate>
+      <label>Nama penerima<input name="nama" required autocomplete="name" placeholder="Nama Kakak"></label>
+      <label>Nomor WhatsApp<input name="wa" required inputmode="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx"></label>
+      <label>Metode ambil/kirim
+        <select name="metode" id="metode" required>
+          <option value="Ambil Sendiri">Ambil Sendiri</option>
+          <option value="Ojek Online">Ojek Online (Tanggul/Semboro)</option>
+          <option value="Ekspedisi Luar Kota">Ekspedisi Luar Kota</option>
+        </select>
+      </label>
+      <div id="alamatWrap" hidden>
+        <label>Alamat lengkap<textarea name="alamat" rows="3" placeholder="Jalan, RT/RW, desa, kecamatan, kota"></textarea></label>
+      </div>
+      <label>Tanggal diinginkan<input type="date" name="tanggal" required></label>
+      <label>Catatan<textarea name="catatan" rows="2" placeholder="Mis. kartu ucapan hampers, request packing"></textarea></label>
+      <div class="total"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
+      <p class="note">Ongkir &amp; ketersediaan slot akan admin konfirmasi lagi lewat WhatsApp ya, Kak.</p>
+      <button type="submit" class="btn btn-primary full" id="submitBtn">Kirim Pesanan via WhatsApp</button>
+    </form>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
