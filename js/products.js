@@ -2,6 +2,7 @@
 const CONFIG = {
   brand: "Rahma Bakery",
   waNumber: "6282334636239",
+  ordersUrl: "https://script.google.com/macros/s/AKfycbxJJSkGGIU7mDeEG6S9eu8md2xNv7c2HK9BubD3G-ZfmwOXCGEZvi1zDFcA-r0_5eSgTw/exec", // Google Apps Script: catat pesanan + email notifikasi (lihat apps-script/Code.gs)
   waDisplay: "0823-3463-6239",
   hours: "Setiap hari, 08.00 – 20.00 WIB", // TODO: konfirmasi jam operasional
   area: "Tanggul – Semboro, Jember",

@@ -129,8 +129,11 @@
     const tgl = new Date(form.tanggal.value + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const lines = cart.map((c, i) => { const p = prod(c.id);
       return `${i + 1}. ${p.name} (${p.weight}) x${c.qty} = ${rp(p.price * c.qty)}`; });
+    const d0 = new Date(); d0.setMinutes(d0.getMinutes() - d0.getTimezoneOffset());
+    const orderId = "RB-" + d0.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
     const msg = [
       `Halo Rahma Bakery, saya mau pesan ya Kak 🙏`,
+      `No. Pesanan: ${orderId}`,
       ``,
       `*DAFTAR PESANAN*`,
       ...lines,
@@ -149,6 +152,22 @@
     ].join("\n");
 
     window.open(`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+
+    // catat pesanan ke Google Sheet + email notifikasi admin (gagal pun, pesanan tetap lewat WhatsApp)
+    if (CONFIG.ordersUrl) {
+      try {
+        fetch(CONFIG.ordersUrl, {
+          method: "POST", mode: "no-cors", keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            id: orderId, nama: form.nama.value.trim(), wa: form.wa.value.trim(), metode: metode.value,
+            alamat: metode.value !== "Ambil Sendiri" ? form.alamat.value.trim() : "",
+            tanggal: form.tanggal.value, items: lines.join("\n"), subtotal: total(),
+            catatan: form.catatan.value.trim(), website: form.website ? form.website.value : "",
+          }),
+        }).catch(() => {});
+      } catch (_) {}
+    }
   });
 
   // static bits

@@ -31,3 +31,9 @@ Hangat, ramah, sapaan "Kak". Hindari bahasa korporat.
 
 ## Menambah produk
 Tambah objek di `PRODUCTS` pada `js/products.js` (`id, name, desc, weight, price, status, image`). Taruh foto di `public/images/`. Tanpa `image` akan tampil ilustrasi placeholder.
+
+## Pencatatan pesanan & notifikasi
+- Checkout (keranjang + form) → buka WA **dan** POST ke Google Apps Script (`CONFIG.ordersUrl` di `js/products.js`, kode di `apps-script/Code.gs`). Script mencatat ke Google Sheet "Pesanan Rahma Bakery", email notifikasi ke rahmabakeryamanah@gmail.com, pengingat tiap jam (status "Baru" >1 jam) dan rekap 07.00 WIB (pesanan tanggal hari ini/besok).
+- Tombol "Pesan" per produk TIDAK dicatat (belum ada data pembeli).
+- Ubah Code.gs → salin ke editor Apps Script → Deploy > Kelola deployment > Versi baru (URL tetap sama).
+- Pesanan punya nomor `RB-yymmdd-XXXX` (juga ada di pesan WA).
