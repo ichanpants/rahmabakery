@@ -131,3 +131,14 @@ body{overflow-x:clip}
 .lightbox p{color:#FFF8F0;font-weight:600;margin:0;text-align:center}
 .lb-x{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:2.2rem;line-height:1;cursor:pointer}
 body.lb-open{overflow:hidden}
+
+/* testimoni & instagram */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0 22px}
+.testi{margin:0;background:#fff;border-radius:var(--r);padding:20px;border-left:5px solid var(--orange);box-shadow:0 4px 18px rgba(70,23,2,.06)}
+.testi blockquote{margin:0 0 10px;font-family:Fraunces,serif;font-size:1.05rem;line-height:1.5;color:var(--cocoa)}
+.testi blockquote span{display:block;margin-top:6px;font-family:inherit;font-size:.92rem;color:var(--brown)}
+.testi figcaption{font-size:.82rem;color:var(--brown);opacity:.85}
+.ig-btn{display:inline-block;text-align:center}
+.hero-ig{margin-top:14px;font-size:.9rem;color:var(--brown)}
+.hero-ig a{color:var(--orange);font-weight:600}
+.ig-link{display:inline-flex;align-items:center;gap:6px}
