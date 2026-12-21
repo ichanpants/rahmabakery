@@ -22,8 +22,11 @@
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc)}</p>
         <span class="meta">${esc(p.weight)}</span>
-        <div class="card-f"><span class="price">${rp(p.price)}<small>/${esc(p.unit)}</small></span>
-          <button class="add" data-id="${p.id}">+ Tambah</button></div>
+        <div class="card-f"><span class="price">${rp(p.price)}<small>/${esc(p.unit)}</small></span></div>
+        <div class="card-btns">
+          <button class="add ghost" data-id="${p.id}">+ Keranjang</button>
+          <button class="add buy" data-buy="${p.id}">Pesan</button>
+        </div>
       </div>
     </article>`;
 
@@ -82,7 +85,18 @@
     renderGrid();
   });
   $("#catalog").addEventListener("click", (e) => {
-    const b = e.target.closest(".add"); if (!b) return;
+    const q = e.target.closest("[data-buy]");
+    if (q) { // pesan langsung 1 produk -> WhatsApp
+      const p = prod(q.dataset.buy);
+      const msg = [
+        "Halo Rahma Bakery, saya mau pesan ya Kak 🙏", "",
+        "*PESANAN*", `1. ${p.name} (${p.weight}) x1 = ${rp(p.price)}`, "",
+        "Mohon info ketersediaan, ongkir & slot ya. Terima kasih!",
+      ].join("\n");
+      window.open(`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      return;
+    }
+    const b = e.target.closest("[data-id].add"); if (!b) return;
     change(b.dataset.id, 1); toast("Ditambahkan ke keranjang ✓");
   });
   $("#cartItems").addEventListener("click", (e) => {

@@ -8,7 +8,10 @@ Landing page + katalog toko online mobile-first untuk **Rahma Bakery** (kue & co
 
 ## Bisnis
 - Admin WA: `0823-3463-6239` → `wa.me/6282334636239`
-- Status produk: `ready` (Ready Stock), `po` (Pre-Order), `hampers`
+- Kategori produk: `roti`, `kue`, `hampers`. Status: `ready` (Ready Stock), `po` (Pre-Order)
+- Badan usaha: PT Rahma Bakery Amanah (Perseroan Perorangan). NIB 1111260101301; SK AHU-A138998.AH.01.30.Tahun 2026. NPWP SENGAJA tidak ditampilkan penuh di web. Dokumen asli (PDF) JANGAN di-commit/dipublikasikan.
+- Halaman: `index.html` (+ bagian Legalitas) dan `kebijakan-privasi.html`
+- Tombol "Pesan" di kartu produk langsung membuka WA untuk 1 produk; "+ Keranjang" untuk pesanan banyak.
 - Pengiriman: Ambil Sendiri, Ojek Online (Tanggul/Semboro), Ekspedisi Luar Kota (J&T, JNE, Pos, TIKI, Kalog, Herona; Paxel TIDAK ada di area ini — jangan dijanjikan)
 - Ongkir & slot selalu dikonfirmasi admin via WA.
 

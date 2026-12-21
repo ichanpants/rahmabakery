@@ -23,7 +23,7 @@ const PRODUCTS = [
   { id: "donat-mini", category: "roti", name: "Donat Mini Aneka Rasa", desc: "Donat mini cantik, pas untuk arisan dan acara.", weight: "Isi 12", unit: "box", price: 35000, status: "po", image: "public/images/produk/donat-mini.jpg" },
 
   // ---------- KUE ----------
-  { id: "brownies-cookies", category: "kue", name: "Rahma Brownies Cookies", desc: "Cookies cokelat renyah di luar, lumer di dalam.", weight: "Netto 150 gr", unit: "toples", price: 35000, status: "ready", image: "", best: true },
+  { id: "brownies-cookies", category: "kue", name: "Rahma Brownies Cookies", desc: "Cookies cokelat renyah di luar, lumer di dalam.", weight: "Netto 150 gr", unit: "toples", price: 35000, status: "ready", image: "public/images/produk/brownies-cookies.jpg", best: true },
   { id: "bolu-gulung", category: "kue", name: "Bolu Gulung", desc: "Bolu gulung lembut, cocok untuk teman teh sore.", weight: "1 loyang", unit: "loyang", price: 25000, status: "ready", image: "public/images/produk/bolu-gulung.jpg" },
   { id: "soes-vla", category: "kue", name: "Soes Vla", desc: "Kulit soes renyah dengan isian vla lembut.", weight: "Isi 6", unit: "box", price: 20000, status: "ready", image: "public/images/produk/soes-vla.jpg" },
   { id: "brownies-almond-oreo", category: "kue", name: "Brownies Almond Oreo", desc: "Brownies panggang topping almond, kacang, dan Oreo.", weight: "1 loyang", unit: "loyang", price: 55000, status: "po", image: "public/images/produk/brownies-almond-oreo.jpg" },

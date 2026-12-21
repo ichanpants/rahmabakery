@@ -21,7 +21,7 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="public/images/logo-rahma-bakery.png" alt="Logo Rahma Bakery" class="logo"><span>Rahma Bakery</span></a>
     <nav class="links">
-      <a href="#menu">Menu</a><a href="#cara-pesan">Cara Pesan</a><a href="#testimoni">Testimoni</a>
+      <a href="#menu">Menu</a><a href="#cara-pesan">Cara Pesan</a><a href="#legalitas">Legalitas</a><a href="#testimoni">Testimoni</a>
     </nav>
     <button class="cart-btn" id="openCart" aria-label="Buka keranjang">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
@@ -43,8 +43,7 @@
         </div>
       </div>
       <div class="hero-img">
-        <div class="cookie-art" aria-hidden="true"><div class="cookie c1"></div><div class="cookie c2"></div><div class="cookie c3"></div></div>
-        <!-- Ganti dengan <img src="public/images/hero.jpg"> bila foto produk sudah ada -->
+        <img class="hero-photo" src="public/images/produk/brownies-cookies.jpg" alt="Rahma Brownies Cookies dalam toples, netto 150 gr" width="900" height="900">
       </div>
     </div>
   </section>
@@ -91,6 +90,20 @@
     </div>
   </section>
 
+  <section id="legalitas" class="section">
+    <div class="wrap">
+      <h2>Usaha Resmi &amp; Terdaftar</h2>
+      <p class="sub">Rahma Bakery dijalankan oleh badan usaha berbadan hukum, jadi Kakak belanja dengan tenang.</p>
+      <div class="legal-grid">
+        <div class="legal-card"><span class="legal-k">Badan Usaha</span><b>PT Rahma Bakery Amanah</b><small>Perseroan Perorangan (Usaha Mikro)</small></div>
+        <div class="legal-card"><span class="legal-k">Nomor Induk Berusaha (NIB)</span><b>1111260101301</b><small>Diterbitkan sistem OSS, 11 November 2026</small></div>
+        <div class="legal-card"><span class="legal-k">Pengesahan Badan Hukum</span><b>AHU-A138998.AH.01.30<br>Tahun 2026</b><small>SK Menteri Hukum RI, 11 November 2026</small></div>
+        <div class="legal-card"><span class="legal-k">NPWP Badan</span><b>Terdaftar di KPP Pratama Jember</b><small>Terdaftar 11 November 2026</small></div>
+      </div>
+      <p class="legal-note">Bidang usaha: perdagangan eceran roti, kue kering &amp; kue basah; industri produk bakeri; industri makanan olahan. Lokasi: Desa Semboro, Kec. Semboro, Kab. Jember, Jawa Timur. NIB dapat dicek di <a href="https://oss.go.id" target="_blank" rel="noopener">oss.go.id</a>, pengesahan badan hukum di <a href="https://ahu.go.id" target="_blank" rel="noopener">ahu.go.id</a>.</p>
+    </div>
+  </section>
+
   <section id="testimoni" class="section alt">
     <div class="wrap">
       <h2>Kata Mereka</h2>
@@ -107,7 +120,7 @@
     <div><b>Pengiriman</b><p>Ambil sendiri · Ojek online lokal · Ekspedisi luar kota (J&amp;T, JNE, Pos Indonesia, TIKI, Kalog, Herona)</p></div>
     <div><b>Kontak</b><p><a id="footWa" href="#" target="_blank" rel="noopener"></a></p></div>
   </div>
-  <div class="copy">© <span id="yr"></span> Rahma Bakery · rahmabakery.my.id</div>
+  <div class="copy">© <span id="yr"></span> PT Rahma Bakery Amanah · rahmabakery.my.id · <a href="kebijakan-privasi.html">Kebijakan Privasi</a></div>
 </footer>
 
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
@@ -136,6 +149,7 @@
       <label>Catatan<textarea name="catatan" rows="2" placeholder="Mis. kartu ucapan hampers, request packing"></textarea></label>
       <div class="total"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
       <p class="note">Ongkir &amp; ketersediaan slot akan admin konfirmasi lagi lewat WhatsApp ya, Kak.</p>
+      <p class="note small">Dengan mengirim pesanan, Kakak menyetujui <a href="kebijakan-privasi.html" target="_blank">Kebijakan Privasi</a> kami.</p>
       <button type="submit" class="btn btn-primary full" id="submitBtn">Kirim Pesanan via WhatsApp</button>
     </form>
   </div>

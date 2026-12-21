@@ -105,3 +105,21 @@ form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--o
 .price small{font-weight:500;font-size:.75rem;opacity:.7}
 .badge.po{background:var(--orange)}
 body{overflow-x:clip}
+
+.hero-photo{display:block;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 18px 40px rgba(70,23,2,.25)}
+.card-btns{display:flex;gap:8px;margin-top:12px}
+.card-btns .add{flex:1;padding:10px 8px;font-size:.85rem}
+.add.ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.add.ghost:hover{background:var(--brown);color:#fff}
+.add.buy{background:#25D366;color:#fff}.add.buy:hover{background:#1da851}
+.card-f{padding-top:8px}
+.legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.legal-card{background:#fff;border-radius:var(--r);padding:18px;border-left:5px solid var(--orange);box-shadow:0 4px 18px rgba(70,23,2,.06);display:flex;flex-direction:column;gap:4px}
+.legal-k{font-size:.74rem;font-weight:700;color:var(--brown);text-transform:uppercase;letter-spacing:.04em}
+.legal-card b{font-size:1rem;overflow-wrap:normal}.legal-card small{color:var(--brown);font-size:.82rem}
+.legal-note{margin-top:18px;font-size:.85rem;color:var(--brown)}.legal-note a{color:var(--orange);font-weight:600}
+.note.small{font-size:.76rem;margin-top:-6px}.note a{color:var(--orange);font-weight:600}
+.copy a{color:var(--orange)}
+.doc{max-width:760px;margin:0 auto;padding:40px 20px 60px}.doc h1{font-size:2rem;margin-bottom:6px}
+.doc h2{font-size:1.2rem;margin:26px 0 8px}.doc p,.doc li{color:var(--brown);margin-bottom:8px}.doc ul{padding-left:22px}
+.doc .meta{font-size:.85rem;opacity:.75;margin-bottom:18px}.doc a{color:var(--orange);font-weight:600}
