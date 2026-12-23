@@ -46,11 +46,16 @@
   function render() {
     const q = $("#q").value.trim().toLowerCase();
     $("#importBox").hidden = items.length > 0;
+    const shown = items.filter((p) => p.active).length;
+    const noPhoto = items.filter((p) => !p.image).length;
+    $("#summary").textContent = items.length
+      ? `${shown} tampil di website · ${items.length - shown} disembunyikan · ${noPhoto} belum ada foto` : "";
     $("#items").innerHTML = items.filter((p) => p.name.toLowerCase().includes(q)).map((p) => `
       <button class="row-item${p.active ? "" : " off"}" data-id="${esc(p.id)}">
         ${p.image ? `<img src="${esc(p.image)}" alt="">` : '<i class="noimg"></i>'}
         <span><b>${esc(p.name)}</b>
-        <small>${rp(p.price)}/${esc(p.unit)} · ${p.stock === null ? "stok bebas" : p.stock === 0 ? "HABIS" : "stok " + p.stock}${p.active ? "" : " · disembunyikan"}</small></span>
+        <small>${rp(p.price)}/${esc(p.unit)} · ${p.stock === null ? "stok bebas" : p.stock === 0 ? "HABIS" : "stok " + p.stock}</small>
+        <span class="tags"><em class="${p.active ? "on" : ""}">${p.active ? "Tampil di website" : "Disembunyikan"}</em>${p.image ? "" : '<em class="warn">Belum ada foto</em>'}</span></span>
       </button>`).join("");
   }
 
@@ -132,6 +137,18 @@
   async function load() {
     const res = await api("list");
     items = res.products; testi = res.testimonials; render(); renderTesti(); show("list");
+    // katalog masih kosong: salin otomatis, supaya daftar di sini sama dengan website
+    if (!items.length) {
+      try { await importSite(); } catch (e) { toast(e.message); }
+    }
+  }
+
+  async function importSite() {
+    $("#importBox").hidden = true;
+    $("#summary").textContent = "Mengambil produk dari website…";
+    const products = PRODUCTS.map((p) => ({ ...p, stock: "", active: true }));
+    try { items = (await api("import", { products })).products; }
+    finally { render(); }
   }
 
   $("#login").addEventListener("submit", (e) => {
@@ -180,10 +197,8 @@
     });
   };
 
-  $("#importBtn").onclick = () => run($("#importBtn"), async () => {
-    const products = PRODUCTS.map((p) => ({ ...p, stock: "", active: true }));
-    items = (await api("import", { products })).products; render(); toast("Produk disalin ✓");
-  });
+  // cadangan kalau salin otomatis gagal (mis. internet putus)
+  $("#importBtn").onclick = () => run($("#importBtn"), async () => { await importSite(); toast("Produk disalin ✓"); });
 
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); });
   $("#addTesti").onclick = () => openTesti(null);
