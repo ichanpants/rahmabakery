@@ -154,3 +154,7 @@ body.lb-open{overflow:hidden}
 .web-cta .btn{text-align:center}
 .web-cta a.btn{color:#fff}
 .web-cta>div p{opacity:1}
+
+.badge.out{background:#8a7a72}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.testi-shot{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin-bottom:12px;cursor:zoom-in;display:block}

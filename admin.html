@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Rahma Bakery</title>
+<link rel="icon" href="public/images/logo-rahma-bakery.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/admin.css?v=6">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a href="index.html" class="brand"><img src="public/images/logo-rahma-bakery.png" alt="" class="logo"><span>Admin Rahma</span></a>
+  <button class="link-btn" id="logout" hidden>Keluar</button>
+</div></header>
+
+<main class="adm">
+  <form id="login" class="panel">
+    <h1>Masuk Admin</h1>
+    <label>Password<input type="password" name="pin" required autocomplete="current-password"></label>
+    <label class="row"><input type="checkbox" name="remember"> Ingat di HP ini</label>
+    <button class="btn btn-primary full">Masuk</button>
+  </form>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button class="chip active" data-tab="list">Produk</button>
+    <button class="chip" data-tab="tlist">Testimoni</button>
+  </nav>
+
+  <section id="tlist" hidden>
+    <button class="btn btn-primary full" id="addTesti">+ Testimoni</button>
+    <div id="titems"></div>
+  </section>
+
+  <form id="tedit" class="panel" hidden novalidate>
+    <h2 id="teditTitle">Testimoni</h2>
+    <label>Tulisan testimoni<textarea name="quote" rows="3" maxlength="400" placeholder="Salin kata-kata pelanggan di sini"></textarea></label>
+    <label>Dari siapa<input name="by" maxlength="60" placeholder="mis. Pelanggan Brownies"></label>
+    <div class="photo">
+      <img id="tpreview" class="shot" alt="Screenshot" hidden>
+      <label class="btn btn-ghost">Upload screenshot WA (boleh tidak)<input type="file" id="tfile" accept="image/*" hidden></label>
+      <button type="button" class="link-btn" id="tRemoveImg" hidden>Buang screenshot</button>
+    </div>
+    <p class="hint">Screenshot akan tampil untuk umum. Tutup dulu nama, nomor, dan foto profil pelanggan (pakai coretan di Galeri HP).</p>
+    <label class="row" id="tsafeWrap" hidden><input type="checkbox" name="safe"> Sudah saya tutup data pribadinya</label>
+    <label class="row"><input type="checkbox" name="active"> Tampilkan di website</label>
+    <button class="btn btn-primary full" id="tsaveBtn">Simpan</button>
+    <button type="button" class="btn btn-ghost full" id="tcancelBtn">Batal</button>
+    <button type="button" class="link-btn danger" id="tdelBtn">Hapus testimoni ini</button>
+  </form>
+
+  <section id="list" hidden>
+    <div class="adm-top">
+      <input type="search" id="q" placeholder="Cari produk…" aria-label="Cari produk">
+      <button class="btn btn-primary" id="addBtn">+ Produk</button>
+    </div>
+    <div class="panel" id="importBox" hidden>
+      <p>Daftar produk admin masih kosong. Salin dulu produk yang sekarang tampil di website, lalu tinggal diedit.</p>
+      <button class="btn btn-primary full" id="importBtn">Salin produk dari website</button>
+    </div>
+    <div id="items"></div>
+  </section>
+
+  <form id="edit" class="panel" hidden novalidate>
+    <h2 id="editTitle">Produk</h2>
+    <div class="photo">
+      <img id="preview" alt="Foto produk" hidden>
+      <label class="btn btn-ghost">Pilih / ambil foto<input type="file" id="file" accept="image/*" hidden></label>
+    </div>
+    <label>Nama produk<input name="name" required maxlength="80"></label>
+    <label>Kategori<select name="category"></select></label>
+    <label id="newCatWrap" hidden>Nama kategori baru<input name="newcat" maxlength="30" placeholder="mis. minuman"></label>
+    <label>Deskripsi singkat<textarea name="desc" rows="2" maxlength="300"></textarea></label>
+    <div class="two">
+      <label>Harga (Rp)<input name="price" type="number" inputmode="numeric" min="1" required></label>
+      <label>Per<input name="unit" maxlength="20" placeholder="pcs / box"></label>
+    </div>
+    <div class="two">
+      <label>Isi / berat<input name="weight" maxlength="40" placeholder="Isi 6"></label>
+      <label>Stok<input name="stock" type="number" inputmode="numeric" min="0" placeholder="kosong = bebas"></label>
+    </div>
+    <label>Status<select name="status"><option value="ready">Ready Stock</option><option value="po">Pre-Order</option></select></label>
+    <label class="row"><input type="checkbox" name="active"> Tampilkan di website</label>
+    <label class="row"><input type="checkbox" name="best"> Tandai Best Seller</label>
+    <button class="btn btn-primary full" id="saveBtn">Simpan</button>
+    <button type="button" class="btn btn-ghost full" id="cancelBtn">Batal</button>
+    <button type="button" class="link-btn danger" id="delBtn">Hapus produk ini</button>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="js/products.js?v=6"></script>
+<script src="js/admin.js?v=6"></script>
+</body>
+</html>

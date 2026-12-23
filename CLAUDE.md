@@ -37,3 +37,8 @@ Tambah objek di `PRODUCTS` pada `js/products.js` (`id, name, desc, weight, price
 - Tombol "Pesan" per produk TIDAK dicatat (belum ada data pembeli).
 - Ubah Code.gs → salin ke editor Apps Script → Deploy > Kelola deployment > Versi baru (URL tetap sama).
 - Pesanan punya nomor `RB-yymmdd-XXXX` (juga ada di pesan WA).
+
+## Halaman admin
+- `admin.html` + `js/admin.js` + `apps-script/Admin.gs`: admin mengelola produk (foto, harga, stok, kategori) dan testimoni. Data di tab `Produk` dan `Testimoni` pada Sheet pesanan, foto di folder Drive "Foto Produk Rahma Bakery".
+- Setelah katalog diisi dari admin, website memakai data itu; `js/products.js` hanya cadangan (CONFIG tetap dari sana).
+- Password: Script properties `ADMIN_PIN` di Apps Script (jangan ditaruh di repo). Stok tidak berkurang otomatis saat ada pesanan.

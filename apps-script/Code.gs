@@ -52,7 +52,8 @@ function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'catalog') return out_({ ok: true, products: publicCatalog_(), testimonials: publicTesti_() });
   return out_({ ok: true, service: 'rahma-bakery-orders' });
 }
 
@@ -69,6 +70,10 @@ function waLink_(num) {
 }
 
 function doPost(e) {
+  let body = {};
+  try { body = JSON.parse(e.postData.contents); } catch (x) {}
+  if (String(body.action || '').indexOf('admin.') === 0) return adminPost_(body);
+
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
@@ -97,6 +102,9 @@ function doPost(e) {
 
     sh.appendRow([new Date(), rec.id, rec.name, rec.wa, rec.method, rec.addr, rec.date, rec.items, rec.total, rec.note, 'Baru', '']);
     sh.getRange(sh.getLastRow(), COL.time).setNumberFormat('dd/MM/yyyy HH:mm');
+    // paksa teks supaya angka 0 di depan nomor WA tidak hilang
+    sh.getRange(sh.getLastRow(), COL.wa).setNumberFormat('@').setValue(rec.wa);
+    sh.getRange(sh.getLastRow(), COL.date).setNumberFormat('@').setValue(rec.date);
     sh.getRange(sh.getLastRow(), COL.total).setNumberFormat('"Rp"#,##0');
 
     const body =
