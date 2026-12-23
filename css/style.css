@@ -145,3 +145,12 @@ body.lb-open{overflow:hidden}
 
 .copy a.made-by{display:inline-block;margin-top:6px;font-size:.72rem;color:inherit;opacity:.75;text-decoration:none}
 .copy a.made-by:hover,.copy a.made-by:focus-visible{opacity:1;text-decoration:underline}
+
+/* CTA jasa web */
+.web-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--cream);color:var(--cocoa);border-radius:var(--r);padding:20px 22px;margin-bottom:24px}
+.web-cta>div{flex:1 1 260px}
+.web-cta b{font-family:Fraunces,serif;font-size:1.15rem}
+.web-cta p{margin:4px 0 0;font-size:.9rem;color:var(--brown)}
+.web-cta .btn{text-align:center}
+.web-cta a.btn{color:#fff}
+.web-cta>div p{opacity:1}
