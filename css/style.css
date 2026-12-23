@@ -142,3 +142,6 @@ body.lb-open{overflow:hidden}
 .hero-ig{margin-top:14px;font-size:.9rem;color:var(--brown)}
 .hero-ig a{color:var(--orange);font-weight:600}
 .ig-link{display:inline-flex;align-items:center;gap:6px}
+
+.copy a.made-by{display:inline-block;margin-top:6px;font-size:.72rem;color:inherit;opacity:.75;text-decoration:none}
+.copy a.made-by:hover,.copy a.made-by:focus-visible{opacity:1;text-decoration:underline}
